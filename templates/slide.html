@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Editorial Carousel Slide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./design-system.css" />
+</head>
+<body>
+  <main id="slide-root" class="slide slide--dark slide--cover" data-rendered="false">
+    <!-- Rendered dynamically by inline script below -->
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) {
+        var num = Number(n) || 1;
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function buildProgressRail(index, total) {
+        var segs = [];
+        for (var i = 1; i <= total; i++) {
+          var cls = 'progress-rail__seg';
+          if (i < index) cls += ' progress-rail__seg--done';
+          else if (i === index) cls += ' progress-rail__seg--active';
+          segs.push('<span class="' + cls + '" aria-hidden="true"></span>');
+        }
+        return '<div class="progress-rail" aria-hidden="true">' + segs.join('') + '</div>';
+      }
+
+      function buildChips(chips) {
+        if (!Array.isArray(chips) || chips.length === 0) return '';
+        var items = chips
+          .filter(function (c) { return Boolean(String(c || '').trim()); })
+          .slice(0, 3)
+          .map(function (c) {
+            return (
+              '<span class="chip">' +
+              '<span class="chip__marker" aria-hidden="true"></span>' +
+              '<span>' + escapeHtml(String(c).trim()) + '</span>' +
+              '</span>'
+            );
+          });
+        if (items.length === 0) return '';
+        return '<div class="chips">' + items.join('') + '</div>';
+      }
+
+      function buildSourceNote(note) {
+        if (!note || !String(note).trim()) return '';
+        return '<p class="source-note">' + escapeHtml(String(note).trim()) + '</p>';
+      }
+
+      function buildTopBar(data, slide) {
+        var index = Number(slide.index) || 1;
+        var total = Number(slide.total) || 8;
+        var category = data.category || 'TECHNOLOGY EXPLAINED';
+        return (
+          '<header class="chrome-top">' +
+            '<div class="meta-category">' +
+              '<span class="meta-category__dot" aria-hidden="true"></span>' +
+              '<span>' + escapeHtml(category) + '</span>' +
+            '</div>' +
+            '<div class="meta-progress">' +
+              '<span class="meta-index">' +
+                '<span class="meta-index__current">' + pad2(index) + '</span>' +
+                ' / ' + pad2(total) +
+              '</span>' +
+              buildProgressRail(index, total) +
+            '</div>' +
+          '</header>'
+        );
+      }
+
+      function buildBottomBar(data, slide) {
+        var index = Number(slide.index) || 1;
+        var total = Number(slide.total) || 8;
+        var isLast = index >= total || slide.layout === 'takeaway';
+        var issueLabel = data.issueLabel || ('ISSUE ' + pad2(data.deckNumber || 1));
+        var rightLabel = isLast ? 'SAVE &amp; REVISIT' : 'SWIPE';
+        var rightArrow = isLast ? '&#8599;' : '&rarr;';
+        return (
+          '<footer class="chrome-bottom">' +
+            '<span class="meta-issue">' + escapeHtml(issueLabel) + '</span>' +
+            '<span class="meta-swipe">' +
+              '<span>' + rightLabel + '</span>' +
+              '<span class="meta-swipe__arrow" aria-hidden="true">' + rightArrow + '</span>' +
+            '</span>' +
+          '</footer>'
+        );
+      }
+
+      function buildEyebrow(slide) {
+        var text = slide.eyebrow || ('SLIDE ' + pad2(slide.index || 1) + (slide.role ? ' · ' + slide.role : ''));
+        return (
+          '<div class="eyebrow">' +
+            '<span class="eyebrow__rule" aria-hidden="true"></span>' +
+            '<span>' + escapeHtml(text) + '</span>' +
+          '</div>'
+        );
+      }
+
+      function buildPlate(slide, includePlateLabel) {
+        var src = slide.resolvedImageSrc || slide.imagePath || '';
+        var alt = slide.headline ? 'Editorial 3D artwork illustrating: ' + slide.headline : 'Editorial 3D artwork';
+        var label = '';
+        if (includePlateLabel && slide.role) {
+          label = '<span class="plate-frame__label">FIG. ' + pad2(slide.index || 1) + '</span>';
+        }
+        return (
+          '<figure class="plate-frame">' +
+            label +
+            '<img class="plate-frame__img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" />' +
+          '</figure>'
+        );
+      }
+
+      function renderSlide(payload) {
+        var root = document.getElementById('slide-root');
+        var data = payload || {};
+        var slide = data.slide || (Array.isArray(data.slides) ? data.slides[0] : data) || {};
+        var layout = slide.layout || 'plate-top';
+        var validLayouts = ['cover', 'plate-top', 'plate-bottom', 'contrast-twist', 'takeaway'];
+        if (validLayouts.indexOf(layout) === -1) layout = 'plate-top';
+
+        var isDark = layout === 'cover' || layout === 'contrast-twist';
+        var accent = data.accent || '#2454FF';
+
+        root.style.setProperty('--accent', accent);
+        root.className = 'slide ' + (isDark ? 'slide--dark' : 'slide--light') + ' slide--' + layout;
+        root.setAttribute('data-layout', layout);
+        root.setAttribute('data-slide-index', String(slide.index || 1));
+
+        var grain = '<div class="slide__grain" aria-hidden="true"></div>';
+        var topBar = buildTopBar(data, slide);
+        var bottomBar = buildBottomBar(data, slide);
+        var eyebrow = buildEyebrow(slide);
+        var headline = '<h1 class="headline">' + escapeHtml(slide.headline || '') + '</h1>';
+        var subcopy = slide.subcopy
+          ? '<p class="subcopy">' + escapeHtml(slide.subcopy) + '</p>'
+          : '';
+        var chips = buildChips(slide.captionChips);
+        var sourceNote = buildSourceNote(slide.sourceNote);
+        var html = '';
+
+        if (layout === 'cover') {
+          var coverSrc = slide.resolvedImageSrc || slide.imagePath || '';
+          var coverAlt = slide.headline ? 'Cover illustration: ' + slide.headline : 'Cover illustration';
+          var metaRow = (chips || sourceNote)
+            ? '<div class="cover-meta-row">' + chips + sourceNote + '</div>'
+            : '';
+          html =
+            '<div class="cover-media">' +
+              '<img class="cover-media__img" src="' + escapeHtml(coverSrc) + '" alt="' + escapeHtml(coverAlt) + '" />' +
+            '</div>' +
+            '<div class="cover-scrim" aria-hidden="true"></div>' +
+            topBar +
+            '<section class="stage">' +
+              '<div class="cover-copy">' +
+                eyebrow +
+                headline +
+                subcopy +
+                metaRow +
+              '</div>' +
+            '</section>' +
+            bottomBar +
+            grain;
+        } else if (layout === 'plate-top') {
+          html =
+            topBar +
+            '<section class="stage">' +
+              buildPlate(slide, true) +
+              '<div class="copy-block">' +
+                '<div class="copy-top">' +
+                  eyebrow +
+                  headline +
+                  subcopy +
+                '</div>' +
+                ((chips || sourceNote)
+                  ? '<div class="copy-foot">' + chips + sourceNote + '</div>'
+                  : '') +
+              '</div>' +
+            '</section>' +
+            bottomBar +
+            grain;
+        } else if (layout === 'plate-bottom') {
+          var plateMeta = (chips || sourceNote)
+            ? '<div class="plate-meta">' + chips + sourceNote + '</div>'
+            : '';
+          html =
+            topBar +
+            '<section class="stage">' +
+              '<div class="copy-block">' +
+                eyebrow +
+                headline +
+                subcopy +
+              '</div>' +
+              '<div class="plate-wrap">' +
+                buildPlate(slide, true) +
+                plateMeta +
+              '</div>' +
+            '</section>' +
+            bottomBar +
+            grain;
+        } else if (layout === 'contrast-twist') {
+          html =
+            topBar +
+            '<section class="stage">' +
+              '<div class="twist-accent-line" aria-hidden="true"></div>' +
+              buildPlate(slide, true) +
+              '<div class="copy-block">' +
+                '<div class="copy-top">' +
+                  eyebrow +
+                  headline +
+                  subcopy +
+                '</div>' +
+                ((chips || sourceNote)
+                  ? '<div class="copy-foot">' + chips + sourceNote + '</div>'
+                  : '') +
+              '</div>' +
+            '</section>' +
+            bottomBar +
+            grain;
+        } else if (layout === 'takeaway') {
+          var ctaText = slide.cta || '';
+          var ctaHtml = ctaText
+            ? '<div class="cta-box">' +
+                '<span class="cta-box__label">YOUR TURN</span>' +
+                '<p class="cta-box__text">' + escapeHtml(ctaText) + '</p>' +
+              '</div>'
+            : '';
+          html =
+            topBar +
+            '<section class="stage">' +
+              buildPlate(slide, true) +
+              '<div class="copy-block">' +
+                eyebrow +
+                headline +
+                subcopy +
+                chips +
+              '</div>' +
+              ctaHtml +
+              sourceNote +
+            '</section>' +
+            bottomBar +
+            grain;
+        }
+
+        root.innerHTML = html;
+        root.setAttribute('data-rendered', 'true');
+      }
+
+      async function bootstrap() {
+        if (window.__SLIDE_DATA__) {
+          renderSlide(window.__SLIDE_DATA__);
+          return;
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var inlineData = params.get('data');
+        if (inlineData) {
+          try {
+            renderSlide(JSON.parse(inlineData));
+            return;
+          } catch (err) {
+            console.error('Failed to parse ?data= payload:', err);
+          }
+        }
+
+        var deckParam = params.get('deck');
+        var slideNum = Number(params.get('slide') || '1');
+        if (deckParam) {
+          try {
+            var res = await fetch(deckParam);
+            var deck = await res.json();
+            var match = (deck.slides || []).find(function (s) {
+              return Number(s.index) === slideNum;
+            }) || (deck.slides || [])[0];
+            renderSlide(Object.assign({}, deck, { slide: match }));
+            return;
+          } catch (err) {
+            console.error('Failed to load ?deck= JSON:', err);
+          }
+        }
+
+        renderSlide({
+          category: 'TECHNOLOGY EXPLAINED',
+          accent: '#2454FF',
+          issueLabel: 'ISSUE 01 · PREVIEW',
+          slide: {
+            index: 1,
+            total: 8,
+            role: 'THE HOOK',
+            layout: 'cover',
+            eyebrow: 'SLIDE 01 · THE HOOK',
+            headline: 'Editorial Carousel Studio',
+            subcopy: 'Pass --deck or --proof-json via scripts/render.py to render a slide.',
+            captionChips: ['1080×1350', '4:5 PORTRAIT']
+          }
+        });
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>

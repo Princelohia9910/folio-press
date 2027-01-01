@@ -1,0 +1,146 @@
+{
+  "slug": "02-how-ai-agents-work",
+  "deckNumber": "02",
+  "category": "TECHNOLOGY EXPLAINED",
+  "accent": "#2454FF",
+  "issueLabel": "ISSUE 02 · AUTONOMOUS SYSTEMS",
+  "title": "How an AI agent actually works",
+  "slides": [
+    {
+      "index": 1,
+      "total": 8,
+      "role": "THE HOOK",
+      "layout": "cover",
+      "eyebrow": "SLIDE 01 · THE HOOK",
+      "headline": "An AI agent isn't a smarter chatbot. It's a control loop.",
+      "subcopy": "Wrap a prediction model in goals, tools, memory, and feedback—and language becomes action.",
+      "cta": null,
+      "captionChips": [
+        "CONTROL LOOP",
+        "AUTONOMY"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-01.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, portrait 4:5 composition, Wired and Monocle cover art direction. A precision suspended orbital gyroscope crafted from matte obsidian rings, brushed anodized dark metal gimbals, and a luminous electric cobalt (#2454FF) frosted optical glass core slowly driving a curved mechanical track into deep obsidian studio space (#111215), with subtle warm amber micro-reflections along beveled edges. Archival warm paper datum accent subtly anchored beneath, dramatic chiaroscuro studio lighting, generous clean dark negative space at the top edge and bottom third for seamless editorial blending. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 2,
+      "total": 8,
+      "role": "GOAL & SYSTEM PROMPT",
+      "layout": "plate-top",
+      "eyebrow": "SLIDE 02 · GOAL & SYSTEM PROMPT",
+      "headline": "Every run starts with a goal and firm boundaries.",
+      "subcopy": "Hidden system instructions define the agent's role, permitted actions, stop conditions, and format before your request arrives.",
+      "cta": null,
+      "captionChips": [
+        "OBJECTIVE",
+        "GUARDRAILS"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-02.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, clean architectural still life on a warm archival paper backdrop (#F4F1EA). A radiant electric cobalt (#2454FF) frosted optical glass sphere centered precisely inside nested matte obsidian and brushed anodized metal containment brackets acting as structural guardrails, with faint warm amber alignment pins locking each corner in crisp geometric symmetry. Tactile Swiss industrial design aesthetic, soft directional studio light, clean contact shadows. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 3,
+      "total": 8,
+      "role": "PLANNING LOOP",
+      "layout": "plate-bottom",
+      "eyebrow": "SLIDE 03 · PLANNING LOOP",
+      "headline": "Instead of answering once, it plans step by step.",
+      "subcopy": "The model decomposes an open-ended objective into ordered actions, deciding what information or step comes first.",
+      "cta": null,
+      "captionChips": [
+        "DECOMPOSITION",
+        "STEP SEQUENCE"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-03.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, sculptural overhead three-quarter view on warm archival paper (#F4F1EA). A single dense matte obsidian monolith cleanly splitting forward into a branching terraced staircase of brushed anodized metal blocks connected by thin glowing electric cobalt (#2454FF) glass pathways, with a subtle warm amber beacon illuminating the immediate next step plate. Refined architectural model aesthetic, gallery lighting, calm breathing room. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 4,
+      "total": 8,
+      "role": "TOOL CALLING",
+      "layout": "plate-top",
+      "eyebrow": "SLIDE 04 · TOOL CALLING",
+      "headline": "The model never clicks buttons. It emits structured requests.",
+      "subcopy": "It generates formatted parameters; an external runtime executes searches, code, or APIs and passes results back.",
+      "cta": null,
+      "captionChips": [
+        "STRUCTURED CALLS",
+        "RUNTIME LAYER"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-04.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, precision mechanical cutaway on warm archival paper (#F4F1EA). A central frosted optical glass core emitting crisp electric cobalt (#2454FF) interlocking key-like cartridges outward along sleek brushed anodized dark metal sockets that connect to distinct minimalist sculptural instruments of matte obsidian and warm amber glass rings, clearly separated across a clean machined boundary layer. High-end engineering photography aesthetic, crisp natural shadows. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 5,
+      "total": 8,
+      "role": "MEMORY & CONTEXT",
+      "layout": "plate-bottom",
+      "eyebrow": "SLIDE 05 · MEMORY & CONTEXT",
+      "headline": "Its working memory is a constantly rebuilt prompt window.",
+      "subcopy": "Short-term transcripts track recent steps; long-term stores retrieve relevant notes or past outputs back into finite context.",
+      "cta": null,
+      "captionChips": [
+        "CONTEXT WINDOW",
+        "RETRIEVAL"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-05.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, refined archival studio scene on warm archival paper (#F4F1EA). A shallow horizontal brushed anodized metal tray illuminated in soft electric cobalt (#2454FF) light holding a neat finite row of translucent frosted optical glass cards, while behind it sits a tall organized matte obsidian drawer archive with a single warm amber glowing card smoothly gliding forward into the active front slot. Quiet museum lighting, ultra-tactile paper and glass textures, clean composition. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 6,
+      "total": 8,
+      "role": "OBSERVATION & RETRY",
+      "layout": "plate-top",
+      "eyebrow": "SLIDE 06 · OBSERVATION & RETRY",
+      "headline": "After every action, it inspects what actually happened.",
+      "subcopy": "Errors, empty responses, and unexpected output re-enter the loop—letting the agent revise its plan and try again.",
+      "cta": null,
+      "captionChips": [
+        "OBSERVE OUTPUT",
+        "SELF-CORRECTION"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-06.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, minimalist precision optical bench on warm archival paper (#F4F1EA). A curved brushed anodized metal return arc guiding a warm amber frosted glass beam through a matte obsidian prism mirror and redirecting it sharply into a clean aligned electric cobalt (#2454FF) optical beam that locks accurately onto a second target rail. Crisp geometric shadows, calm luxury hardware design inspired by Dieter Rams and Monocle. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 7,
+      "total": 8,
+      "role": "THE SURPRISE",
+      "layout": "contrast-twist",
+      "eyebrow": "SLIDE 07 · THE SURPRISE",
+      "headline": "Autonomy multiplies capability—and compounds every small mistake.",
+      "subcopy": "In multi-step chains, one misread output silently steers later tool calls, turning minor ambiguity into costly drift.",
+      "cta": null,
+      "captionChips": [
+        "ERROR DRIFT",
+        "COMPOUNDING RISK"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-07.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, dramatic chiaroscuro studio scene on deep matte obsidian background (#111215). A long receding row of upright brushed anodized dark metal domino monoliths mounted on a subtle archival warm paper base track; the very first monolith starts subtly tilted off-center by a hairline electric cobalt (#2454FF) light wedge, causing each subsequent monolith to diverge progressively further off-axis into widening warm amber rim light. Stark poetic minimalism, cinematic depth of field, generous dark negative space. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 8,
+      "total": 8,
+      "role": "THE TAKEAWAY",
+      "layout": "takeaway",
+      "eyebrow": "SLIDE 08 · THE TAKEAWAY",
+      "headline": "Reliable agents depend on constraints, not blind autonomy.",
+      "subcopy": "Narrow tools, clear checkpoints, and human sign-off matter more than handing a model an open-ended goal.",
+      "cta": "Where would you trust an AI agent without human approval?",
+      "captionChips": [
+        "CHECKPOINTS",
+        "BOUNDED SCOPE"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-08.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, calm minimalist architectural still life on warm archival paper (#F4F1EA). A clean straight electric cobalt (#2454FF) frosted optical glass conduit passing gracefully through two evenly spaced matte obsidian and brushed anodized metal bridge gates equipped with subtle warm amber pause latches—balanced, controlled, and deliberately engineered. Soft diffused gallery daylight, razor-clean silhouettes, generous breathing room. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    }
+  ]
+}

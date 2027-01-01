@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Princelohia9910/folio-press/schemas/deck.schema.json",
+  "title": "FolioPress Carousel Deck",
+  "description": "Strict 8-slide editorial carousel specification for FolioPress (4:5 portrait).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "deckNumber",
+    "category",
+    "accent",
+    "issueLabel",
+    "title",
+    "slides"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[0-9]{2}-[a-z0-9-]+$",
+      "description": "Directory slug matching decks/<slug>/deck.json"
+    },
+    "deckNumber": {
+      "type": "string",
+      "pattern": "^[0-9]{2}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "TECHNOLOGY EXPLAINED",
+        "BUSINESS INTELLIGENCE",
+        "CURIOSITY-DRIVEN"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "issueLabel": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 48
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 120
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    }
+  },
+  "$defs": {
+    "slide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "total",
+        "role",
+        "layout",
+        "eyebrow",
+        "headline",
+        "subcopy",
+        "cta",
+        "captionChips",
+        "sourceNote",
+        "imagePath",
+        "imagePrompt"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "total": {
+          "type": "integer",
+          "const": 8
+        },
+        "role": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "plate-top",
+            "plate-bottom",
+            "contrast-twist",
+            "takeaway"
+          ]
+        },
+        "eyebrow": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 110
+        },
+        "subcopy": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "cta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captionChips": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "sourceNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "imagePath": {
+          "type": "string",
+          "pattern": "^assets/slide-0[1-8]\\.png$"
+        },
+        "imagePrompt": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    }
+  }
+}

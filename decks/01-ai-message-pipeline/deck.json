@@ -1,0 +1,146 @@
+{
+  "slug": "01-ai-message-pipeline",
+  "deckNumber": "01",
+  "category": "TECHNOLOGY EXPLAINED",
+  "accent": "#2454FF",
+  "issueLabel": "ISSUE 01 · AI ARCHITECTURE",
+  "title": "What actually happens when you send a message to an AI model?",
+  "slides": [
+    {
+      "index": 1,
+      "total": 8,
+      "role": "THE HOOK",
+      "layout": "cover",
+      "eyebrow": "SLIDE 01 · THE HOOK",
+      "headline": "Your AI doesn't understand your message the way you think.",
+      "subcopy": "Inside the eight-step mechanical journey from plain text to generated reply.",
+      "cta": null,
+      "captionChips": [
+        "INPUT TEXT",
+        "DIGITAL STREAM"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-01.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, portrait 4:5 composition, Wired and Monocle cover art direction. A sleek minimalist human silhouette and hands typing at a matte obsidian glass workstation in dramatic chiaroscuro studio lighting, while the blank dark glass display emits sculpted luminous electric cobalt (#2454FF) and subtle warm amber optical glass ribbons and fine light particles rising upward into deep matte obsidian studio space (#111215). Brushed anodized black metal hardware, frosted optical glass refraction, delicate archival warm paper card accent resting cleanly beside the keyboard, generous dark negative space at the top edge and bottom third for seamless editorial blending. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 2,
+      "total": 8,
+      "role": "TOKENIZATION",
+      "layout": "plate-top",
+      "eyebrow": "SLIDE 02 · TOKENIZATION",
+      "headline": "First, your message gets broken into tokens.",
+      "subcopy": "Before processing begins, software splits sentences into small chunks—whole words, fragments, punctuation, or spaces.",
+      "cta": null,
+      "captionChips": [
+        "SUBWORD CHUNKS",
+        "TOKENIZER"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-02.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, clean architectural studio still life on a warm archival paper backdrop (#F4F1EA). A single long matte obsidian ceramic bar passing beneath precision brushed anodized metal slicing blades and separating neatly into evenly spaced translucent frosted optical glass tiles of varying widths, edged with electric cobalt (#2454FF) internal light refraction and faint warm amber rim highlights. Crisp directional studio lighting, soft natural contact shadows, tactile minimalist industrial design inspired by Monocle and Swiss design annuals. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 3,
+      "total": 8,
+      "role": "NUMERICAL REPRESENTATION",
+      "layout": "plate-bottom",
+      "eyebrow": "SLIDE 03 · NUMERICAL REPRESENTATION",
+      "headline": "Those tokens become numbers.",
+      "subcopy": "Each token maps to a numeric ID and a high-dimensional vector encoding meaning, context, and relationships.",
+      "cta": null,
+      "captionChips": [
+        "TOKEN IDS",
+        "EMBEDDINGS"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-03.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, studio macro sculpture on a warm archival paper surface (#F4F1EA). Frosted optical glass token slabs transforming across a minimalist stepped bridge into suspended geometric coordinates of brushed anodized dark metal spheres and razor-thin electric cobalt (#2454FF) filament lines forming a precise three-dimensional constellation, with a single cluster gently illuminated in subtle warm amber accent light. Shallow cinematic depth of field, clean negative space, gallery-quality lighting and reflections. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 4,
+      "total": 8,
+      "role": "THE MODEL",
+      "layout": "plate-top",
+      "eyebrow": "SLIDE 04 · THE MODEL",
+      "headline": "Your message travels through billions of learned parameters.",
+      "subcopy": "Stacked attention layers weigh how every token relates to every other token across your full prompt.",
+      "cta": null,
+      "captionChips": [
+        "ATTENTION LAYERS",
+        "WEIGHTS"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-04.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, architectural cutaway render set against a warm archival paper gallery backdrop (#F4F1EA). A towering monolithic stack of ultra-thin parallel matte obsidian plates and frosted optical glass lenses held inside a brushed anodized metal frame. Fine beams of luminous electric cobalt (#2454FF) light refract and cross-weave diagonally between layers like optical attention threads, accented by subtle warm amber edge reflections along machined bevels. Ultra-clean geometric precision, soft gallery shadows, editorial science magazine photography style. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 5,
+      "total": 8,
+      "role": "PREDICTION",
+      "layout": "plate-bottom",
+      "eyebrow": "SLIDE 05 · PREDICTION",
+      "headline": "The model predicts what token comes next.",
+      "subcopy": "Rather than looking up a stored answer, it assigns probabilities across its entire vocabulary and selects one.",
+      "cta": null,
+      "captionChips": [
+        "PROBABILITIES",
+        "NEXT TOKEN"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-05.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, minimalist industrial design still life on warm archival paper (#F4F1EA). A semicircular fan of tall translucent frosted optical glass columns of stepped varying heights mounted on a matte obsidian base, brushed anodized metal collars at each joint. Most columns remain cool neutral grey, while the single tallest column glows vividly from within in electric cobalt (#2454FF) with a subtle warm amber specular crown at its top edge. Soft diffused overhead studio lighting, crisp architectural shadows. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 6,
+      "total": 8,
+      "role": "GENERATION",
+      "layout": "plate-top",
+      "eyebrow": "SLIDE 06 · GENERATION",
+      "headline": "It repeats this process, one token at a time.",
+      "subcopy": "Each newly chosen token feeds straight back into the prompt, extending the reply until a stop signal triggers.",
+      "cta": null,
+      "captionChips": [
+        "AUTOREGRESSIVE",
+        "FEEDBACK LOOP"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-06.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, sculptural studio composition on a warm archival paper backdrop (#F4F1EA). A graceful continuous closed loop of precision brushed anodized dark metal rails guiding a sequence of small matte obsidian blocks joined smoothly one after another, with a luminous electric cobalt (#2454FF) frosted optical glass block clicking into place at the front of the chain while a thin warm amber light pulse travels backward along the curved return arc. Tactile luxury engineering aesthetic, crisp reflections, balanced breathing room. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 7,
+      "total": 8,
+      "role": "THE SURPRISE",
+      "layout": "contrast-twist",
+      "eyebrow": "SLIDE 07 · THE SURPRISE",
+      "headline": "That's why AI can sound confident and still be wrong.",
+      "subcopy": "Fluent phrasing is a byproduct of statistical pattern-matching—not verified belief, lived comprehension, or factual checking.",
+      "cta": null,
+      "captionChips": [
+        "FLUENCY != TRUTH",
+        "PROBABILISTIC"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-07.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, dramatic chiaroscuro studio photograph on deep matte obsidian background (#111215). A flawlessly polished hollow sphere made of mirrored brushed anodized metal and luminous electric cobalt (#2454FF) frosted optical glass resting on a thin archival warm paper plinth; viewed slightly off-axis, its sleek front shell seamlessly hides an empty hollow interior with a hairline fracture revealing a warm amber glow leaking softly inside. High-contrast poetic minimalism, museum lighting, generous dark negative space around edges. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    },
+    {
+      "index": 8,
+      "total": 8,
+      "role": "THE TAKEAWAY",
+      "layout": "takeaway",
+      "eyebrow": "SLIDE 08 · THE TAKEAWAY",
+      "headline": "AI generates predictions. It doesn't guarantee truth.",
+      "subcopy": "Treat every reply as a fast, well-structured hypothesis—worth reading closely, checking against primary sources, and testing.",
+      "cta": "Understand the technology. Question the output.",
+      "captionChips": [
+        "VERIFY OUTPUTS",
+        "MENTAL MODEL"
+      ],
+      "sourceNote": null,
+      "imagePath": "assets/slide-08.png",
+      "imagePrompt": "Museum-grade 3D editorial magazine illustration, serene minimalist still life on warm archival paper (#F4F1EA). A precision optical inspection loupe crafted from brushed anodized matte obsidian metal and crystal-clear frosted glass resting calmly over a neat alignment of smooth electric cobalt (#2454FF) glass prisms, one prism subtly refracting a delicate warm amber line onto the matte paper surface below. Balanced overhead three-quarter editorial lighting, crisp tactile materiality, refined quiet conclusion mood. STRICTLY ZERO text, ZERO letters, ZERO words, ZERO numbers, ZERO symbols, ZERO watermarks."
+    }
+  ]
+}

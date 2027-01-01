@@ -1,0 +1,85 @@
+{
+  "skills": {
+    "antislop-copywriting": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "computedHash": "a962d0633adffc3dd03737c03c5d6ff0e4b77a13106752fd223849303130b0bd",
+      "installMode": "copy",
+      "skillPath": "skills/antislop-copywriting/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "baoyu-infographic": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "computedHash": "06e741635ae2f5db7133b69eeea0af1583436e2be364e6e6afc8b20dc9f74ce4",
+      "installMode": "copy",
+      "skillPath": "skills/baoyu-infographic/SKILL.md",
+      "source": "JimLiu/baoyu-skills",
+      "sourceType": "github"
+    },
+    "carousel-post-design": {
+      "commit": "1a0f1ce94fc063c1e59e09b6a799a162ef81f734",
+      "computedHash": "c02561e0b9a96bc4a9b5cef3ec2b20f248bb50eecab68237eeab56f713730fbd",
+      "installMode": "copy",
+      "skillPath": "guides/social/carousel-post-design/SKILL.md",
+      "source": "spirit-sh/superpowers",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "47035bbd89c1b472dc54c011189d234d68e9c234",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "installMode": "copy",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting-hooks": {
+      "commit": "e5d716ee487337a59875121469094e8fa0e84fbe",
+      "computedHash": "f8f495ed55b33191c7756f75ea70f29fdb23e0e0afa2a4d9c120c8904e710c84",
+      "installMode": "copy",
+      "skillPath": "skills/copywriting-hooks/SKILL.md",
+      "source": "samber/cc-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "nano-banana-2": {
+      "commit": "1a0f1ce94fc063c1e59e09b6a799a162ef81f734",
+      "computedHash": "a78c2bc396bf1f8668b21038f9ee9e93ed70a19bef7e77700c58023146aee1dc",
+      "installMode": "copy",
+      "skillPath": "tools/image/nano-banana-2/SKILL.md",
+      "source": "spirit-sh/superpowers",
+      "sourceType": "github"
+    },
+    "research": {
+      "commit": "93b2f90e24e76dace6a7edcaeb6cd3d059b93f46",
+      "computedHash": "e430ffb67944438feef3ea9acd66ea3be1313143f19d978821af703ade234e5e",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/research/SKILL.md",
+      "source": "warpdotdev/common-skills",
+      "sourceType": "github"
+    },
+    "search-first": {
+      "commit": "e9d7b7fea1f123b175ae11730b3ddb9af27930d9",
+      "computedHash": "ffc706177d09405d0ece0c9644bcdf9f2f9990b89236801ec1edb1cd55a5a217",
+      "installMode": "copy",
+      "skillPath": "skills/search-first/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "social": {
+      "commit": "47035bbd89c1b472dc54c011189d234d68e9c234",
+      "computedHash": "04a090089fa5f39d2ddbe1ae1db0548a66101c8a541f8b3874769643bfcef7ad",
+      "installMode": "copy",
+      "skillPath": "skills/social/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

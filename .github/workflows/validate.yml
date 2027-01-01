@@ -1,0 +1,38 @@
+name: Validate Decks & Assets
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for asset checks
+        run: python -m pip install --upgrade pip Pillow
+
+      - name: Compile Python scripts
+        run: python -m py_compile scripts/render.py scripts/compile_pdf.py scripts/validate_deck.py
+
+      - name: Validate all carousel decks and distribution copy
+        run: python scripts/validate_deck.py
+
+      - name: Verify Slide 1 editorial proof asset
+        run: |
+          python - <<'EOF'
+          from PIL import Image
+          im = Image.open("proof/deck01-slide01-proof.png")
+          assert im.size == (2160, 2700), f"Unexpected size: {im.size}"
+          assert im.mode == "RGB", f"Unexpected mode: {im.mode}"
+          print("Verified proof:", im.size, im.mode)
+          EOF

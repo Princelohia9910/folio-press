@@ -1,0 +1,16 @@
+[project]
+name = "folio-press"
+version = "0.1.0"
+description = "Editorial-grade 4:5 visual explainer carousel studio — text-free 3D art, deterministic HTML/CSS typography, LinkedIn PDF export, and a curated AI agent skills bundle."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.49.0",
+    "Pillow>=10.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Princelohia9910/folio-press"
+Repository = "https://github.com/Princelohia9910/folio-press"
+Issues = "https://github.com/Princelohia9910/folio-press/issues"
